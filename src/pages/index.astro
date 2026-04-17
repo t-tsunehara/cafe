@@ -1,11 +1,50 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { Picture } from 'astro:assets';
+import Navigation from '../components/Navigation.astro';
 import Layout from '../layouts/Layout.astro';
+import CardGroup from '../components/CardGroup.astro';
+import Button from '../components/Button.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Logo from '../assets/logo.svg';
+import LogoWhite from '../assets/logo-white.svg';
+import visual from '../assets/pc_main-visual.jpg';
+import conceptImage from '../assets/concept.png';
 ---
 
 <Layout>
-	<Welcome />
+  <header>
+    <Logo width={280} height={56} />
+  </header>
+  <main>
+    <div class="main-visual">
+      <Picture src={visual} formats={['webp']} alt="Main Visual" />
+    </div>
+    <Navigation />
+  </main>
+  <section class="concept">
+    <div class="concept-image">
+      <Picture
+        src={conceptImage}
+        formats={['webp']}
+        alt="Concept Image"
+        width={555}
+        height={547}
+      />
+    </div>
+    <p>Concept</p>
+    <h2>立ち止まって、 空の青さを眺めて、 一息つきましょう</h2>
+    <p>
+      当店は、厳選されたコーヒー豆を使用し、熟練のバリスタが一杯一杯丁寧に淹れるコーヒーを提供しています。落ち着いた雰囲気の店内で、ゆったりとした時間をお過ごしいただけます。
+    </p>
+  </section>
+  <section class="blog">
+    <h2>Blog</h2>
+    <p>ブログ</p>
+    <CardGroup />
+    <Button />
+  </section>
+  <footer class="footer">
+    <LogoWhite width={180} height={36} />
+    <div class="copyright">&copy;Sky Coffee</div>
+  </footer>
 </Layout>

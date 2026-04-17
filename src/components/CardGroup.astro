@@ -1,0 +1,12 @@
+---
+import Card from './Card.astro';
+import { blogPosts } from '../data/blog';
+---
+
+<div class="card-group">
+  {
+    blogPosts.map((post) => (
+      <Card headerImage={post.image} title={post.title} date={post.date} />
+    ))
+  }
+</div>

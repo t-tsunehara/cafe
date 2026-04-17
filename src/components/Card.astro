@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+const { headerImage, title, date } = Astro.props;
+---
+
+<div class="card">
+  <Picture src={headerImage} alt={title} formats={['webp']} width={350} height={180}/>
+  <h3 class="card-title">{title}</h3>
+  <p class="card-date">{date}</p>
+</div>
